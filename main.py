@@ -225,6 +225,9 @@ def main(
     monthly_day_num = (toolbar + grid_start[0] + 3, grid_start[1] + 3)
     monthly_day_event = (toolbar + grid_start[0], grid_start[1] + 8)
 
+    # yearly_year = (grid_start[0], 4.486)
+    # yearly_month_name = (toolbar + grid_start[0], grid_start[1] + 3)
+
     # Dumb fix for text y position not matching my Inkscape draft
     # exactly. Need to correct the render position by a fixed value from
     # guess-and-check. This is probably a quirk with Inkscape and doesn't
@@ -276,6 +279,71 @@ def main(
     # eg: {'2024-10-27' : {'monthly': month_link, 'daily': day_link}}
     date_links = {}
     section_start = {}
+
+    # TODO: Year view is pointless but will leave here
+    #   in case I change my mind.
+    # ##################################################################
+    # # Init yearly view
+    # ##################################################################
+    # last_year = None
+    # for i in range(date_days):
+    #     date = date_start + timedelta(days=i)
+    #     year = date.strftime('%Y')
+    #     if not last_year == year:
+    #         last_year = year
+    #         pdf.add_page()
+
+    #         link_id = pdf.add_link()
+    #         pdf.set_link(link_id)
+
+    #         if not section_start.get('yearly'):
+    #             section_start['yearly'] = pdf.page
+
+    #         # Year name
+    #         pdf.set_font_size(42)
+    #         pdf.set_text_color(color_text)
+
+    #         text = year
+    #         width = pdf.get_string_width(text)
+
+    #         x, y = yearly_year
+    #         pdf.set_xy(
+    #             x + toolbar + (((210 - 2 * x) / 6) - width) / 2,
+    #             y + fix_font_y_pos[42]
+    #         )
+    #         pdf.cell(width, text=text, align='C')
+
+    #         # Vertical grid lines
+    #         x, y = grid_start
+    #         x_off = x + toolbar + ((210 - 2 * x) / 6)
+    #         y_off = x + x_off / 7 * 5
+
+    #         for n in range(7):
+    #             x, y = yearly_month_name
+    #             text = year
+    #             pdf.set_xy(
+    #                 x + x_off * n,
+    #                 y + fix_font_y_pos[14]
+    #             )
+
+    #         for n in range(43):
+    #             if n % 7:
+    #                 pdf.set_draw_color(color_ruling)
+    #                 pdf.set_line_width(0.25)
+    #             else:
+    #                 # TODO: Remove
+    #                 pdf.set_draw_color(color_text)
+    #                 pdf.set_line_width(0.5)
+
+    #             pdf.line(
+    #                 x + ((210 - 2 * x) / (7 * 6)) * n + toolbar,
+    #                 y,
+    #                 x + ((210 - 2 * x) / (7 * 6)) * n + toolbar,
+    #                 149.125,
+    #             )
+    #     date_links[date.strftime('%F')] = {'date': date}
+    #     date_links[date.strftime('%F')].update({'yearly': link_id})
+
 
     ##################################################################
     # Init monthly view
@@ -338,6 +406,8 @@ def main(
 
             text = date.strftime('%Y')
             width = pdf.get_string_width(text)
+
+            # link = date_links[date.strftime('%F')]['yearly']
 
             x, y = monthly_year
             pdf.set_xy(x - width, y + fix_font_y_pos[16])
@@ -561,6 +631,8 @@ def main(
 
         text = date.strftime('%Y')
         width = pdf.get_string_width(text)
+
+        # link = date_links[date.strftime('%F')]['yearly']
 
         x, y = monthly_year
         pdf.set_xy(x - width, y + fix_font_y_pos[16])
