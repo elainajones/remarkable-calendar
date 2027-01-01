@@ -4,20 +4,20 @@ mkdir dist 2> /dev/null
 
 year=$(date +%Y)
 
-for i in $(seq 0 4); do
+for i in {0..4}; do
     declare args=( \
         "--start-date \"$((year+i))/01/01\" " \
-        "--end-date \"$((year+i+1))/02/01\" " \
+        "--end-date \"$((year+i+1))/01/01\" " \
         "--hour-interval 6" \
         "--out dist/$((year+i))_calendar.pdf"
     );
     python main.py ${args[@]};
 done
 
-for i in $(seq 0 4); do
+for i in {0..4}; do
     declare args=( \
         "--start-date \"$((year+i))/01/01\" " \
-        "--end-date \"$((year+i+1))/02/01\" " \
+        "--end-date \"$((year+i+1))/01/01\" " \
         "--week-start sunday " \
         "--hour-interval 6" \
         "--out dist/$((year+i))_sunday_start_calendar.pdf"
