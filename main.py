@@ -669,7 +669,7 @@ def main(
 
         x, y = grid_start
         y -= (vert_align / 2)
-        for i in range(len(month_days)):
+        for i, _ in enumerate(month_days):
             d = month_days[i]
             link = date_links[d.strftime('%F')]['daily']
             text = str(d.day).zfill(2)
@@ -773,8 +773,8 @@ def main(
         if not last_month == month:
             # New month, start from top
             last_month = month
+            pdf.page = page + section_start['monthly']
             page += 1
-            pdf.page = page
 
             # Counters to determine how much to shift text x and y
             # while iterating down the monthly calendar boxes.
@@ -795,7 +795,7 @@ def main(
                     a += 1
 
             # Only prepend dates in the date range to avoid key errors.
-            if page > 1:
+            if pdf.page > section_start['monthly']:
                 # Back fill leading dates from last month up to start of
                 # new month.
                 for n in range(a, 0, -1):
@@ -803,7 +803,7 @@ def main(
                     pdf.set_text_color(color_text_light)
 
                     # Temporary date var
-                    d = (date_start + timedelta(days=i))
+                    d = date_start + timedelta(days=i)
 
                     # Temporary text var
                     t = (d - timedelta(days=n)).strftime('%d')
@@ -908,21 +908,21 @@ def main(
             pdf.set_fill_color(color_page_bg)
             pdf.set_draw_color(color_page_bg)
 
-        d = (date_start + timedelta(days=i + 1))
+        d = date_start + timedelta(days=i + 1)
         m = d.strftime('%m')
         if b > 4 or not m == month:
             # No more rows or next day is a new month, skip to next month.
             # This will still be visible in the next month even if they
             # don't all fit on one page.
 
-            # Don't append dates before the date range to avoid key
-            # errors.
             if b == 3:
                 # Dumb bug for Months which have 28 days
                 # which fit perfectly in 3 weeks.
                 a = 0
                 b += 1
-            if page > 0:
+            if pdf.page >= section_start['monthly']:
+                # Don't append dates before the date range to avoid key
+                # errors.
                 for n in range(35 - (a + b * 7)):
                     # Don't ask. I forgot.
                     pdf.set_xy(
@@ -1024,8 +1024,8 @@ def main(
             month_links.append((val['date'], val['monthly']))
 
     i = 0
-    for p in range(len(month_links)):
-        pdf.page = p + 1
+    pdf.page = section_start['monthly']
+    for p, _ in enumerate(month_links):
         # Limit range of months to 12 since this is the
         # most we can fit in the side bar.
         display_range = month_links[i: 12 + i]
@@ -1035,7 +1035,7 @@ def main(
         # following change back actually persist.
         pdf.set_font_size(12)
 
-        for d in range(len(display_range)):
+        for d, _ in enumerate(display_range):
             date, link = display_range[d]
             text = date.strftime('%B')
             text = text[:3]
@@ -1073,6 +1073,7 @@ def main(
             pass
         else:
             i += 1
+        pdf.page += 1
 
     ##################################################################
     # Month links (daily)
@@ -1105,7 +1106,7 @@ def main(
         # following change back actually persist.
         pdf.set_font_size(12)
 
-        for d in range(len(display_range)):
+        for d, _ in enumerate(display_range):
             date, link = display_range[d]
             text = date.strftime('%B')
             text = text[:3]
@@ -1158,7 +1159,7 @@ def main(
     # Month links (habit)
     ##################################################################
     i = 0
-    for p in range(len(month_links)):
+    for p, _ in enumerate(month_links):
         pdf.page = p + section_start['habit']
         # Limit range of months to 12 since this is the
         # most we can fit in the side bar.
@@ -1169,7 +1170,7 @@ def main(
         # following change back actually persist.
         pdf.set_font_size(12)
 
-        for d in range(len(display_range)):
+        for d, _ in enumerate(display_range):
             date, link = display_range[d]
             text = date.strftime('%B')
             text = text[:3]
