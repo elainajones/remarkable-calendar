@@ -47,7 +47,7 @@ def get_important_dates(
     # in May for Mother's Day, etc) will be determined here.
     important_dates = {}
     for row in date_rows:
-        for year in range(start_year, end_year):
+        for year in range(start_year, end_year + 1):
             month, day, week_num, week_day, pos = row[:5]
             # Can be positive or negative
             pos = pos and int(pos)
